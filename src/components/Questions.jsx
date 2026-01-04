@@ -23,7 +23,6 @@ const Questions = ({ category, onQuestionsLoaded }) => {
       if (onQuestionsLoaded) {
         onQuestionsLoaded(loadedQuestions.length > 0);
       }
-
       console.log(triviaQuestions);
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -53,40 +52,35 @@ const Questions = ({ category, onQuestionsLoaded }) => {
   return (
    <>
      {isCategorySelected && questions.length > 0 &&
-       <div className="py-4">
-         <div className="py-2">
-           <form>
-             <Question
-               key={currentQuestionIndex}
-               index={currentQuestionIndex}
-               question={currentQuestion}
-               shuffledAnswers={getShuffledAnswers(currentQuestion)}
-             />
-
-             <div className="flex gap-4 mt-4">
-               <button
-                 type="button"
-                 onClick={handlePrevious}
-                 disabled={currentQuestionIndex === 0}
-                 className="px-4 py-2 bg-blue-500 text-white rounded disabled:bg-gray-300 disabled:cursor-not-allowed"
-               >
-                 Previous
-               </button>
-               <span className="py-2">
-                 Question {currentQuestionIndex + 1} of {questions.length}
-               </span>
-               <button
-                 type="button"
-                 onClick={handleNext}
-                 disabled={currentQuestionIndex === questions.length - 1}
-                 className="px-4 py-2 bg-blue-500 text-white rounded disabled:bg-gray-300 disabled:cursor-not-allowed"
-               >
-                 Next
-               </button>
-             </div>
-           </form>
+       <form className="py-6">
+         <Question
+           key={currentQuestionIndex}
+           index={currentQuestionIndex}
+           question={currentQuestion}
+           shuffledAnswers={getShuffledAnswers(currentQuestion)}
+         />
+         <div className="flex gap-4">
+           <button
+             type="button"
+             onClick={handlePrevious}
+             disabled={currentQuestionIndex === 0}
+             className="px-4 py-2 bg-blue-500 text-white rounded disabled:bg-gray-300 disabled:cursor-not-allowed"
+           >
+             Previous
+           </button>
+           <span className="py-2">
+             Question {currentQuestionIndex + 1} of {questions.length}
+           </span>
+           <button
+             type="button"
+             onClick={handleNext}
+             disabled={currentQuestionIndex === questions.length - 1}
+             className="px-4 py-2 bg-blue-500 text-white rounded disabled:bg-gray-300 disabled:cursor-not-allowed"
+           >
+             Next
+           </button>
          </div>
-       </div>
+       </form>
      }
    </>
   );
