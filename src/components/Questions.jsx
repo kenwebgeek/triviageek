@@ -1,15 +1,18 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Question from "./Question.jsx";
 
 const Questions = ({ category, onQuestionsLoaded }) => {
   const [questions, setQuestions] = useState([]);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const lastFetchedCategory = useRef(null);
   const isCategorySelected = category !== "";
 
   useEffect(() => {
-    (async () => {
-      if (!isCategorySelected) return;
+    // Prevent duplicate fetches
+    if (category === '' || lastFetchedCategory.current === category) return;
+    lastFetchedCategory.current = category;
 
+    (async () => {
       const questionsRes = await fetch(
         `https://opentdb.com/api.php?amount=20&category=${ category }&difficulty=medium&type=multiple`
       );
@@ -17,7 +20,7 @@ const Questions = ({ category, onQuestionsLoaded }) => {
       const triviaQuestions = questionsJson?.results;
       const loadedQuestions = Array.isArray(triviaQuestions) ? triviaQuestions : [];
       setQuestions(loadedQuestions);
-      setCurrentQuestionIndex(0); // Reset to first question when new questions are fetched
+      setCurrentQuestionIndex(0); // Reset to the first question when new questions are fetched
 
       // Notify parent component that questions are loaded
       if (onQuestionsLoaded) {
@@ -26,7 +29,7 @@ const Questions = ({ category, onQuestionsLoaded }) => {
       console.log(triviaQuestions);
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [category, isCategorySelected]);
+  }, [category, onQuestionsLoaded]);
 
   const handlePrevious = () => {
     setCurrentQuestionIndex(prev => Math.max(0, prev - 1));
@@ -53,13 +56,18 @@ const Questions = ({ category, onQuestionsLoaded }) => {
    <>
      {isCategorySelected && questions.length > 0 &&
        <form className="py-6">
+         <span className="py-2">
+           Question {currentQuestionIndex + 1} of {questions.length}
+         </span>
+
          <Question
            key={currentQuestionIndex}
            index={currentQuestionIndex}
            question={currentQuestion}
            shuffledAnswers={getShuffledAnswers(currentQuestion)}
          />
-         <div className="flex gap-4">
+
+         <div className="flex justify-between items-center gap-4">
            <button
              type="button"
              onClick={handlePrevious}
@@ -68,14 +76,11 @@ const Questions = ({ category, onQuestionsLoaded }) => {
            >
              Previous
            </button>
-           <span className="py-2">
-             Question {currentQuestionIndex + 1} of {questions.length}
-           </span>
            <button
              type="button"
              onClick={handleNext}
              disabled={currentQuestionIndex === questions.length - 1}
-             className="px-4 py-2 bg-blue-500 text-white rounded disabled:bg-gray-300 disabled:cursor-not-allowed"
+             className="px-4 py-2 bg-green-500 text-white rounded disabled:bg-gray-300 disabled:cursor-not-allowed"
            >
              Next
            </button>

@@ -2,9 +2,9 @@ import { decodeHtml } from "../utils/utils.js";
 
 const Question = ({ index, question, shuffledAnswers }) => {
   return (
-    <div className="mb-6" key={index}>
+    <div className="mb-12 mt-4" key={index}>
       <span className="block font-bold mb-2">
-        {index + 1}: {decodeHtml(question.question)}
+        {decodeHtml(question.question)}
       </span>
       <div className="pl-4">
         {shuffledAnswers.map((answer, answerIndex) => (

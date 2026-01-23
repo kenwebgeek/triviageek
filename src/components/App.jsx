@@ -2,7 +2,7 @@ import { useState } from "react";
 import Categories from "./Categories.jsx";
 import Questions from "./Questions.jsx";
 
-const App = () => {
+const App = ({ onQuestionsLoaded }) => {
   const [selectedCategory, setSelectedCategory] = useState("");
   const [questionsLoaded, setQuestionsLoaded] = useState(false);
   const [showCategories, setShowCategories] = useState(true);
@@ -16,6 +16,7 @@ const App = () => {
   const handleQuestionsLoaded = (loaded) => {
     setQuestionsLoaded(loaded);
     if (loaded) {
+      onQuestionsLoaded(loaded);
       setShowCategories(false);
     }
   };
@@ -27,12 +28,14 @@ const App = () => {
   return (
     <>
       {!showCategories && questionsLoaded && (
-        <button
-          onClick={toggleCategories}
-          className="mb-4 px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600"
-        >
-          Change Category
-        </button>
+        <div className="flex justify-end mb-3">
+          <button
+            onClick={toggleCategories}
+            className="mb-4 pl-4 text-sm text-blue-500 hover:underline hover:cursor-pointer"
+          >
+            Change Category
+          </button>
+        </div>
       )}
 
       {showCategories && (
